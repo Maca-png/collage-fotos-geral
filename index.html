@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Geral 💛</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background:#fff;
+}
+
+img{
+    display:block;
+    width:100%;
+    height:auto;
+    opacity:0;
+    transform:translateY(20px);
+    transition:opacity .8s ease, transform .8s ease;
+}
+
+img.visible{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.heart{
+    position:fixed;
+    left:0;
+    top:0;
+    pointer-events:none;
+    font-size:22px;
+    animation:subir 4s linear forwards;
+}
+
+@keyframes subir{
+    0%{
+        opacity:1;
+        transform:translateY(0);
+    }
+    100%{
+        opacity:0;
+        transform:translateY(-250px);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<img src="1.png.png">
+<img src="2.png.png">
+<img src="3.png.png">
+<img src="4.png.png">
+<img src="5.png.png">
+<img src="6.png.png">
+<img src="7.png.png">
+<img src="8.png.png">
+<img src="9.png.png">
+<img src="10.png.png">
+<img src="11.png.png">
+<img src="12.png.png">
+<img src="13.png.png">
+<img src="14.png.png">
+
+<script>
+
+const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add("visible");
+        }
+    });
+});
+
+document.querySelectorAll("img").forEach(img=>{
+    observer.observe(img);
+});
+
+function crearCorazon(){
+
+    const c=document.createElement("div");
+
+    c.className="heart";
+
+    c.innerHTML="💛";
+
+    c.style.left=Math.random()*80+"vw";
+    c.style.top="80vh";
+
+    document.body.appendChild(c);
+
+    setTimeout(()=>{
+        c.remove();
+    },4000);
+
+}
+
+setTimeout(crearCorazon,500);
+setTimeout(crearCorazon,1200);
+setTimeout(crearCorazon,1900);
+setTimeout(crearCorazon,2600);
+
+</script>
+
+</body>
+</html>
