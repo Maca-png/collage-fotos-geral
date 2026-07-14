@@ -103,7 +103,19 @@ setTimeout(crearCorazon,500);
 setTimeout(crearCorazon,1200);
 setTimeout(crearCorazon,1900);
 setTimeout(crearCorazon,2600);
+const imagenes = document.querySelectorAll("img");
 
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+    }
+  });
+}, {
+  threshold: 0.15
+});
+
+imagenes.forEach((img) => observer.observe(img));
 </script>
 
 </body>
